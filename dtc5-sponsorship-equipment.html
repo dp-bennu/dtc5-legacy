@@ -20,6 +20,7 @@
             --font-body: 'Plus Jakarta Sans', sans-serif;
         }
         * { margin:0; padding:0; box-sizing:border-box; border-radius: 0 !important; }
+        html, body { overscroll-behavior: contain; }
         body { background: var(--bg-dark); color: var(--text-main); font-family: var(--font-body); overflow: hidden; width: 100vw; height: 100vh; height: 100dvh; }
         .slide-deck { 
             position: relative; 
@@ -97,21 +98,49 @@
             .bottom-bar { padding: 0 16px; }
         }
 
+        .deck-progress {
+            position: fixed;
+            bottom: 56px;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--primary-grad);
+            z-index: 160;
+            transition: width 0.35s ease;
+        }
+
         @media (max-width: 640px) {
-            .slide { padding: 18px 14px 72px 14px; }
+            .slide {
+                padding: 18px 14px calc(76px + env(safe-area-inset-bottom, 0px)) 14px;
+                overscroll-behavior-y: contain;
+            }
+            .deck-progress { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+            .bottom-bar {
+                min-height: 56px;
+                height: auto;
+                padding: 6px 14px calc(6px + env(safe-area-inset-bottom, 0px)) 14px;
+            }
+            .deck-nav { gap: 10px; }
             .slide-header { gap: 8px; padding-bottom: 10px; }
             .slide-header img { height: 32px !important; }
-            .badge { font-size: 10px; letter-spacing: 1px; padding: 4px 9px; }
-            .slide-counter { font-size: 12px; white-space: nowrap; }
-            .title-huge { font-size: clamp(24px, 7.2vw, 38px) !important; line-height: 1.12; }
-            .title-sec { font-size: clamp(20px, 5.4vw, 28px) !important; line-height: 1.2; }
-            .sub { font-size: 14px !important; line-height: 1.5; }
+            .badge { font-size: 11px; letter-spacing: 1px; padding: 5px 10px; }
+            .slide-counter { font-size: 13px; white-space: nowrap; }
+            .title-huge { font-size: clamp(25px, 7.2vw, 38px) !important; line-height: 1.15; }
+            .title-sec { font-size: clamp(21px, 5.5vw, 28px) !important; line-height: 1.22; }
+            .sub { font-size: 15px !important; line-height: 1.55; }
+            .card { padding: 16px !important; gap: 10px; }
+            .card p, .letter-card p { font-size: 14.5px !important; line-height: 1.65 !important; }
             .card-num { font-size: 32px !important; }
-            .feature-pill { padding: 12px 14px; }
+            .feature-pill { padding: 14px 14px; gap: 12px; }
+            .feature-pill strong { font-size: 15px !important; }
+            .feature-pill div { font-size: 13.5px !important; line-height: 1.5 !important; }
+            .slide table { font-size: 12.5px !important; }
+            .slide table th, .slide table td { padding: 7px 5px !important; }
+            .slide table td:nth-child(2), .slide table td:nth-child(3) { white-space: nowrap; }
             .letter-footer { flex-wrap: wrap; gap: 12px; }
             .key-hint { display: none; }
-            .touch-hint { display: block; }
-            .nav-btn { width: 44px; height: 44px; }
+            .touch-hint { display: block; font-size: 12.5px; }
+            .nav-btn { width: 44px; height: 44px; font-size: 19px; }
         }
     </style>
 </head>
@@ -484,6 +513,7 @@
     </div>
 </div>
 
+<div class="deck-progress" id="deckProgress"></div>
 <div class="bottom-bar">
     <div class="key-hint">Dùng phím <span style="color:#E2E8F0; background:rgba(255,255,255,0.12); padding:2px 6px;">←</span> <span style="color:#E2E8F0; background:rgba(255,255,255,0.12); padding:2px 6px;">→</span> để chuyển slide</div>
     <div class="touch-hint">Vuốt ngang hoặc chạm mũi tên</div>
@@ -505,6 +535,8 @@
         });
         if (track) track.style.transform = `translate3d(-${(idx - 1) * 100}vw, 0, 0)`;
         cur = idx;
+        const prog = document.getElementById("deckProgress");
+        if (prog) prog.style.width = `${(idx / total) * 100}%`;
     }
     document.getElementById('pBtn').onclick = () => { if(cur > 1) show(cur-1); };
     document.getElementById('nBtn').onclick = () => { if(cur < total) show(cur+1); };
