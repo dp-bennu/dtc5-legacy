@@ -152,6 +152,15 @@
         p, li, td, th, .subtitle, .sub, .card-desc, .card div, .feature-pill div, .tier-notes span, .letter-card div {
             text-wrap: pretty;
         }
+
+        /* Justify all body paragraphs cleanly (preserve centered cover/hero lines) */
+        .slide p, .card-desc, .tier-notes span {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        #slide-1 p, #s-1 p, .slide p[style*="text-align: center"], .slide p[style*="text-align:center"] {
+            text-align: center;
+        }
     </style>
 </head>
 <body>
