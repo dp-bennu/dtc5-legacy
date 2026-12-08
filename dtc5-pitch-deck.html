@@ -325,32 +325,39 @@
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 42px;
-            background: rgba(12, 21, 46, 0.95);
+            width: 100%;
+            height: 44px;
+            background: rgba(12, 21, 46, 0.96);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 4px;
+            justify-content: flex-start;
+            gap: 2px;
             z-index: 200;
             backdrop-filter: blur(10px);
-            padding: 0 16px;
+            padding: 0 10px;
             overflow-x: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
         }
         .nav-tab {
+            flex: 0 0 auto;
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-sub);
             font-family: var(--font-heading);
-            font-size: 12px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            padding: 5px 9px;
+            letter-spacing: 0.1px;
+            padding: 6px 6px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
             white-space: nowrap;
         }
+        .nav-tab:first-child { margin-left: auto; }
+        .nav-tab:last-child { margin-right: auto; }
         .nav-tab:hover {
             color: var(--primary-orange);
             background: rgba(229, 195, 132, 0.08);
@@ -663,16 +670,16 @@
 <div class="top-nav" id="topNav">
     <button class="nav-tab active" onclick="goToSlide(1)">01. Tổng quan</button>
     <button class="nav-tab" onclick="goToSlide(2)">02. Thư ngỏ</button>
-    <button class="nav-tab" onclick="goToSlide(3)">03. Giới thiệu giải</button>
-    <button class="nav-tab" onclick="goToSlide(4)">04. Quy mô 5 mùa</button>
+    <button class="nav-tab" onclick="goToSlide(3)">03. Giới thiệu</button>
+    <button class="nav-tab" onclick="goToSlide(4)">04. Quy mô</button>
     <button class="nav-tab" onclick="goToSlide(5)">05. Hệ sinh thái</button>
-    <button class="nav-tab" onclick="goToSlide(6)">06. Cộng đồng VĐV</button>
-    <button class="nav-tab" onclick="goToSlide(7)">07. Phân hạng &amp; Quảng bá</button>
-    <button class="nav-tab" onclick="goToSlide(8)">08. Quyền lợi Sự kiện</button>
+    <button class="nav-tab" onclick="goToSlide(6)">06. Cộng đồng</button>
+    <button class="nav-tab" onclick="goToSlide(7)">07. Phân hạng</button>
+    <button class="nav-tab" onclick="goToSlide(8)">08. Quyền lợi</button>
     <button class="nav-tab" onclick="goToSlide(9)">09. Zero-Footprint</button>
-    <button class="nav-tab" onclick="goToSlide(10)">10. Media &amp; Backdrop</button>
-    <button class="nav-tab" onclick="goToSlide(11)">11. Nghiệm thu ROI</button>
-    <button class="nav-tab" onclick="goToSlide(12)">12. Cảm ơn &amp; Liên hệ</button>
+    <button class="nav-tab" onclick="goToSlide(10)">10. Media</button>
+    <button class="nav-tab" onclick="goToSlide(11)">11. Nghiệm thu</button>
+    <button class="nav-tab" onclick="goToSlide(12)">12. Liên hệ</button>
 </div>
 <div class="slide-deck">
     <div class="slide-track" id="slideTrack">
@@ -1398,7 +1405,11 @@
         document.querySelectorAll('.nav-tab').forEach((tab, idx) => {
             if (idx + 1 === n) {
                 tab.classList.add('active');
-                tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                const nav = document.getElementById('topNav');
+                if (nav && nav.scrollWidth > nav.clientWidth) {
+                    const targetLeft = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+                    nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                }
             } else {
                 tab.classList.remove('active');
             }
@@ -1445,6 +1456,15 @@
         document.querySelectorAll("[data-tier-btn]").forEach(btn => {
             btn.classList.toggle("active-tier", btn.getAttribute("data-tier-btn") === String(t));
         });
+    }
+    const _topNav = document.getElementById('topNav');
+    if (_topNav) {
+        _topNav.addEventListener('wheel', (e) => {
+            if (_topNav.scrollWidth > _topNav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                e.preventDefault();
+                _topNav.scrollLeft += e.deltaY;
+            }
+        }, { passive: false });
     }
     goToSlide(1);
 
