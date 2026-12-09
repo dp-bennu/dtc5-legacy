@@ -689,7 +689,14 @@
         }
     
         button:focus-visible, a:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-</style>
+
+        @media (max-width: 640px) {
+            .budget-table { font-size: 11px !important; }
+            .budget-table th, .budget-table td { padding: 5px 5px !important; }
+            .budget-table .col-stt { display: none; }
+        }
+
+    </style>
 </head>
 <body>
 
@@ -1287,50 +1294,104 @@
 
     <!-- SLIDE 14: POST EVENT REPORT -->
     <div class="slide" id="slide-11">
-        <div class="slide-header"><div style="display: flex; align-items: center; gap: 12px;"><img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 38px; object-fit: contain; border: 1px solid var(--primary-orange); padding: 0; margin: 0;"><span class="badge-tag">Cam Kết Minh Bạch</span></div>
+        <div class="slide-header"><div style="display: flex; align-items: center; gap: 12px;"><img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 38px; object-fit: contain; border: 1px solid var(--primary-orange); padding: 0; margin: 0;"><span class="badge-tag">Minh Bạch &amp; Nghiệm Thu</span></div>
             <span class="slide-counter">11 / 12</span>
         </div>
-        <div class="slide-body grid-2">
-            <div>
-                <h2 class="title-section">BÁO CÁO NGHIỆM THU</h2>
-                <p class="subtitle" style="margin-bottom: 24px;">
-                    Sau khi kết thúc giải đấu, Ban Tổ Chức cam kết gửi bản báo cáo nghiệm thu số liệu độc lập trong vòng <strong>7 ngày làm việc</strong>.
-                </p>
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <div class="feature-pill">
-                        
+        <div class="slide-body grid-2" style="gap: 24px; align-items: stretch;">
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <div>
+                    <h2 class="title-section" style="margin-bottom: 6px;">MINH BẠCH NGÂN SÁCH &amp; NGHIỆM THU</h2>
+                    <p class="subtitle" style="font-size: 15px; margin-bottom: 14px;">
+                        Mỗi khoản tài trợ được phân bổ đúng hạng mục trước giải và đối soát đầy đủ trong báo cáo nghiệm thu sau <strong>7 ngày làm việc</strong>.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="feature-pill" style="padding: 12px 14px;">
                         <div>
-                            <strong>Chỉ số Truyền thông Kỹ thuật số</strong>
-                            <div style="font-size: 15px; line-height: 1.5; color: var(--text-sub);">Lượt xem livestream, lượt tương tác bài viết, reach trên Fanpage và TikTok.</div>
+                            <strong style="font-size: 15px; color: var(--primary-bright);">01. Trước giải — Phân bổ đúng mục tiêu</strong>
+                            <div style="font-size: 14px; line-height: 1.45; color: var(--text-sub);">Ngân sách tiền mặt &amp; hiện vật quy đổi được đưa thẳng vào Quỹ giải thưởng, Bộ Kit VĐV và Hạ tầng truyền thông như bảng bên cạnh.</div>
                         </div>
                     </div>
-                    <div class="feature-pill">
-                        
+                    <div class="feature-pill" style="padding: 12px 14px;">
                         <div>
-                            <strong>Báo cáo Kích hoạt Thương hiệu</strong>
-                            <div style="font-size: 15px; line-height: 1.5; color: var(--text-sub);">Số lượng voucher phát ra, tỷ lệ quét mã QR và danh sách data khách hàng quan tâm.</div>
+                            <strong style="font-size: 15px; color: var(--primary-bright);">02. Trong giải — Đo lường điểm chạm thực tế</strong>
+                            <div style="font-size: 14px; line-height: 1.45; color: var(--text-sub);">Ghi nhận lượt xem Livestream, hiện diện tại sân, số lượng voucher/QR phát ra và lượng tương tác của VĐV.</div>
                         </div>
                     </div>
-                    <div class="feature-pill">
-                        
+                    <div class="feature-pill" style="padding: 12px 14px;">
                         <div>
-                            <strong>Tri ân Nhà tài trợ</strong>
-                            <div style="font-size: 15px; line-height: 1.5; color: var(--text-sub);">Trao Thư cảm ơn và Giấy chứng nhận / Kỷ niệm chương Nhà tài trợ.</div>
+                            <strong style="font-size: 15px; color: var(--primary-bright);">03. Sau giải — Nghiệm thu &amp; Bàn giao (7 ngày)</strong>
+                            <div style="font-size: 14px; line-height: 1.45; color: var(--text-sub);">Gửi báo cáo KPI truyền thông, bộ ảnh/video Drive riêng cho nhãn hàng kèm Thư cảm ơn &amp; Kỷ niệm chương.</div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="card" style="justify-content: center; align-items: center; text-align: center; padding: 40px;">
-                
-                <div style="font-family: var(--font-heading); font-size: 22px; font-weight: 800; margin: 12px 0;">BỘ TƯ LIỆU ĐỘC QUYỀN</div>
-                <p class="card-desc">
-                    Toàn bộ hình ảnh chất lượng cao và video clip phỏng vấn có sự xuất hiện của nhãn hàng được phân loại gọn gàng trên Google Drive để doanh nghiệp sử dụng truyền thông nội bộ và đối ngoại.
-                </p>
+            <div class="card" style="padding: 18px 20px; border-color: var(--primary-orange); justify-content: space-between; gap: 10px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                        <div style="font-family: var(--font-heading); font-size: 16px; font-weight: 800; color: var(--primary-bright); text-transform: uppercase;">BẢNG PHÂN BỔ NGÂN SÁCH TỔ CHỨC</div>
+                        <span style="font-size: 12px; color: var(--accent-cyan); font-weight: 700;">Tổng: 150.262.000 đ</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="budget-table" style="width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.4;">
+                            <thead>
+                                <tr style="background: rgba(229, 195, 132, 0.18); color: var(--primary-bright); text-align: left;">
+                                    <th class="col-stt" style="padding: 7px 8px; border: 1px solid var(--border); width: 36px; text-align: center;">STT</th>
+                                    <th style="padding: 7px 8px; border: 1px solid var(--border);">Nhóm Hạng Mục Chi</th>
+                                    <th style="padding: 7px 8px; border: 1px solid var(--border); text-align: right; white-space: nowrap;">Dự Toán</th>
+                                    <th style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; white-space: nowrap;">Tỷ Trọng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="col-stt" style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; font-weight: 700;">1</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border);"><strong style="color: var(--text-main);">Giải thưởng &amp; Vinh danh</strong><br><span style="font-size: 12px; color: var(--text-sub);">Tiền mặt 6 nội dung (42,5tr), Huy chương, Cúp, Bảng danh hiệu</span></td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: right; font-weight: 700; white-space: nowrap;">53.600.000 đ</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; color: var(--primary-bright); font-weight: 700;">35,7%</td>
+                                </tr>
+                                <tr style="background: rgba(255,255,255,0.025);">
+                                    <td class="col-stt" style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; font-weight: 700;">2</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border);"><strong style="color: var(--text-main);">Chuyên môn, Sân bãi &amp; Vận hành</strong><br><span style="font-size: 12px; color: var(--text-sub);">Trọng tài 6 nội dung (37,11tr), Thuê sân 8 ngày, Bóng FIBA, Y tế</span></td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: right; font-weight: 700; white-space: nowrap;">52.210.000 đ</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; color: var(--primary-bright); font-weight: 700;">34,7%</td>
+                                </tr>
+                                <tr>
+                                    <td class="col-stt" style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; font-weight: 700;">3</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border);"><strong style="color: var(--text-main);">Bộ Kit VĐV &amp; Công tác tổ chức</strong><br><span style="font-size: 12px; color: var(--text-sub);">Kit 76 đội &amp; 600 thẻ/dây đeo in logo + thông tin NTT, Hậu cần BTC</span></td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: right; font-weight: 700; white-space: nowrap;">18.952.000 đ</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; color: var(--primary-bright); font-weight: 700;">12,6%</td>
+                                </tr>
+                                <tr style="background: rgba(255,255,255,0.025);">
+                                    <td class="col-stt" style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; font-weight: 700;">4</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border);"><strong style="color: var(--text-main);">Truyền thông, Backdrop &amp; Tri ân NTT</strong><br><span style="font-size: 12px; color: var(--text-sub);">Livestream &amp; Highlight, Backdrop/Standee, Đội nhảy CK, GCN &amp; KNC</span></td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: right; font-weight: 700; white-space: nowrap;">17.500.000 đ</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; color: var(--primary-bright); font-weight: 700;">11,6%</td>
+                                </tr>
+                                <tr>
+                                    <td class="col-stt" style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; font-weight: 700;">5</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border);"><strong style="color: var(--text-main);">Quỹ dự phòng vận hành</strong><br><span style="font-size: 12px; color: var(--text-sub);">Dự phòng phát sinh tổ chức &amp; thời tiết</span></td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: right; font-weight: 700; white-space: nowrap;">8.000.000 đ</td>
+                                    <td style="padding: 7px 8px; border: 1px solid var(--border); text-align: center; color: var(--primary-bright); font-weight: 700;">5,3%</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background: rgba(229, 195, 132, 0.2); font-weight: 800; color: var(--text-main);">
+                                    <td class="col-stt" style="padding: 8px 0 8px 8px; border: 1px solid var(--border); border-right: none;"></td>
+                                    <td style="padding: 8px; border: 1px solid var(--border); border-left: none; text-align: center; color: var(--primary-bright);">TỔNG KINH PHÍ DỰ KIẾN</td>
+                                    <td style="padding: 8px; border: 1px solid var(--border); text-align: right; color: var(--primary-bright); white-space: nowrap;">150.262.000 đ</td>
+                                    <td style="padding: 8px; border: 1px solid var(--border); text-align: center; color: var(--primary-bright);">100%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+                <div style="font-size: 12px; color: var(--text-sub); line-height: 1.45;">
+                    * Toàn bộ hạng mục trên được BTC đối chiếu bằng hình ảnh, số liệu thực tế &amp; bàn giao trong Báo cáo Nghiệm thu sau giải.
+                </div>
             </div>
         </div>
-        <div style="font-size: 14px; color: var(--text-sub);">Cam kết bàn giao đúng hạn theo hợp đồng</div>
+        <div style="font-size: 14px; color: var(--text-sub);">Cam kết minh bạch tài chính từ khâu phân bổ đến nghiệm thu bàn giao</div>
     </div>
-
 
     <!-- SLIDE 12: LỜI CẢM ƠN & LIÊN HỆ -->
     <div class="slide" id="slide-12">
