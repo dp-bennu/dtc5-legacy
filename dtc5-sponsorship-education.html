@@ -111,6 +111,222 @@
             .touch-hint { display: block; font-size: 12.5px; }
         }
 
+
+
+        .tier-summary-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .tier-mini-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+        }
+        .tier-mini-card.diamond {
+            background: rgba(229, 195, 132, 0.14);
+            border-color: var(--primary-orange);
+        }
+        .tier-mini-card.sponsor-patron {
+            border-color: rgba(0, 240, 255, 0.4);
+            background: rgba(0, 240, 255, 0.05);
+        }
+        .tier-mini-name { font-size: 12px; font-weight: 800; letter-spacing: 0.4px; }
+        .tier-mini-price { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-top: 2px; }
+        .tier-mini-sub { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+
+        .mobile-scroll-hint { display: none; }
+        .tier-matrix-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tier-matrix {
+            width: 100%;
+            min-width: 960px;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            line-height: 1.42;
+            table-layout: fixed;
+        }
+        .tier-matrix th, .tier-matrix td {
+            border: 1px solid rgba(229, 195, 132, 0.24);
+            padding: 6.5px 10px;
+            vertical-align: middle;
+        }
+        .tier-matrix thead th {
+            background: rgba(12, 21, 46, 0.95);
+            text-align: center;
+            padding: 8px 8px;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+        .tier-matrix thead th:first-child {
+            text-align: left;
+            width: 31%;
+            color: var(--primary-orange);
+            font-family: var(--font-heading);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .tier-matrix thead th.col-diamond {
+            background: rgba(229, 195, 132, 0.18);
+            border-top: 2px solid var(--primary-orange);
+        }
+        .tier-matrix tbody tr:not(.matrix-group):nth-child(even) td:not(.col-diamond) {
+            background: rgba(255, 255, 255, 0.025);
+        }
+        .tier-matrix td:not(:first-child) {
+            text-align: center;
+            color: var(--text-body);
+        }
+        .tier-matrix td:first-child {
+            text-align: left;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+        .tier-matrix td.col-diamond {
+            background: rgba(229, 195, 132, 0.08);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .tier-matrix tr.matrix-group td {
+            background: rgba(229, 195, 132, 0.16);
+            color: var(--primary-orange);
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            text-align: center;
+            padding: 5.5px 10px;
+        }
+        .tier-check {
+            color: var(--primary-orange);
+            font-weight: 900;
+            font-size: 17px;
+        }
+        .tier-dash {
+            color: rgba(160, 178, 214, 0.4);
+            font-size: 15px;
+        }
+        .tier-price-tag {
+            display: block;
+            margin-top: 3px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+.touch-hint { display: block; font-size: 12.5px; }
+        }
+
+        @media (max-width: 900px) {
+            .tier-summary-strip {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .tier-mini-card.sponsor-patron {
+                grid-column: span 2;
+            }
+        }
+
+        .tier-picker-bar { display: none; }
+
+        /* Interactive Tier Switcher on Phones, Foldables & Small Tablets (zero overlap, zero horizontal scroll!) */
+        @media (max-width: 820px) {
+            .tier-summary-strip {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            .tier-mini-card {
+                padding: 9px 10px;
+                cursor: pointer;
+                min-height: 48px;
+                transition: border-color 0.2s, background 0.2s;
+            }
+            .tier-mini-card.active-tier {
+                border: 2px solid var(--primary-orange) !important;
+                background: rgba(229, 195, 132, 0.2) !important;
+                box-shadow: 0 0 0 1px rgba(229, 195, 132, 0.35);
+            }
+            .tier-mini-name { font-size: 12px; }
+            .tier-mini-price { font-size: 14px; }
+            .tier-mini-sub { font-size: 12px; }
+
+            .tier-picker-bar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 10px;
+            }
+            .tier-pill-btn {
+                flex: 1 1 auto;
+                min-height: 38px;
+                padding: 6px 10px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid var(--border-color);
+                color: var(--text-body);
+                font-family: var(--font-heading);
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                text-align: center;
+            }
+            .tier-pill-btn.active-tier {
+                background: var(--primary-orange);
+                border-color: var(--primary-orange);
+                color: #0C152E;
+                font-weight: 800;
+            }
+
+            .mobile-scroll-hint {
+                display: block;
+                font-size: 12px;
+                color: var(--primary-orange);
+                margin-bottom: 8px;
+                font-weight: 600;
+            }
+            .tier-matrix-wrap { overflow-x: visible; }
+            .tier-matrix {
+                width: 100%;
+                min-width: 0;
+                table-layout: auto;
+                font-size: 13px;
+                line-height: 1.45;
+            }
+            .tier-matrix th, .tier-matrix td {
+                padding: 9px 10px;
+            }
+            .tier-matrix thead th:first-child {
+                width: 58%;
+                font-size: 12px;
+            }
+            .tier-matrix th:not(:first-child),
+            .tier-matrix td:not(:first-child) {
+                display: none;
+            }
+            .tier-matrix[data-tier="1"] th:nth-child(2), .tier-matrix[data-tier="1"] td:nth-child(2),
+            .tier-matrix[data-tier="2"] th:nth-child(3), .tier-matrix[data-tier="2"] td:nth-child(3),
+            .tier-matrix[data-tier="3"] th:nth-child(4), .tier-matrix[data-tier="3"] td:nth-child(4),
+            .tier-matrix[data-tier="4"] th:nth-child(5), .tier-matrix[data-tier="4"] td:nth-child(5),
+            .tier-matrix[data-tier="5"] th:nth-child(6), .tier-matrix[data-tier="5"] td:nth-child(6) {
+                display: table-cell;
+                width: 42%;
+            }
+            .tier-matrix tr.matrix-group td {
+                display: table-cell !important;
+                text-align: left;
+                font-size: 12px;
+                padding: 7px 10px;
+            }
+        }
+
+
         @media (max-width: 900px) {
             body, .slide-deck, .slide { height: 100vh; height: 100dvh; }
             .slide { padding: 24px 20px 72px 20px; }
@@ -185,7 +401,13 @@
         }
     
         button:focus-visible, a:focus-visible { outline: 2px solid var(--primary-bright); outline-offset: 2px; }
-</style>
+
+        .title-section { font-family: var(--font-head); font-size: var(--fs-h2); font-weight: 800; text-transform: uppercase; margin-bottom: 4px; color: var(--primary-bright); }
+        [data-tier-slide] .slide-body { padding: 4px 0; }
+        [data-tier-slide] .subtitle { font-size: 16px; margin-bottom: 10px !important; }
+        [data-tier-slide] .tier-matrix th, [data-tier-slide] .tier-matrix td { padding: 5px 8px; }
+
+    </style>
 </head>
 <body>
 <div class="slide-deck">
@@ -197,7 +419,7 @@
                 <img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 48px; object-fit: contain; border: 1px solid var(--primary); padding: 0; margin: 0;">
                 <span class="badge">Đề Án Tuyển Sinh & Thương Hiệu</span>
             </div>
-            <span class="slide-counter">01 / 10</span>
+            <span class="slide-counter">01 / 12</span>
         </div>
         <div class="slide-body" style="text-align: center; align-items: center;">
             <div style="margin-bottom: 16px;">
@@ -230,7 +452,7 @@
                 <img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 48px; object-fit: contain; border: 1px solid var(--primary); padding: 0; margin: 0;">
                 <span class="badge">Thư Ngỏ</span>
             </div>
-            <span class="slide-counter">02 / 10</span>
+            <span class="slide-counter">02 / 12</span>
         </div>
         <div class="slide-body" style="align-items: center;">
             <div class="card letter-card" style="max-width: 920px; width: 100%; padding: 30px 40px; border-color: var(--primary); gap: 14px;">
@@ -273,7 +495,7 @@
                 <img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 48px; object-fit: contain; border: 1px solid var(--primary); padding: 0; margin: 0;">
                 <span class="badge">Giới Thiệu Giải &amp; Chủ Đề Legacy</span>
             </div>
-            <span class="slide-counter">03 / 10</span>
+            <span class="slide-counter">03 / 12</span>
         </div>
         <div class="slide-body grid-2" style="gap: 24px; align-items: stretch;">
             <!-- Left: Giới thiệu giải DTC -->
@@ -339,7 +561,7 @@
                 <img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 48px; object-fit: contain; border: 1px solid var(--primary); padding: 0; margin: 0;">
                 <span class="badge">Bước Tiến Di Sản</span>
             </div>
-            <span class="slide-counter">04 / 10</span>
+            <span class="slide-counter">04 / 12</span>
         </div>
         <div class="slide-body grid-2" style="gap:24px;">
             <div>
@@ -445,7 +667,7 @@
     <div class="slide" id="s-5">
         <div class="slide-header">
             <span class="badge">Hiệu Quả Tuyển Sinh Thực Tế</span>
-            <span class="slide-counter">05 / 10</span>
+            <span class="slide-counter">05 / 12</span>
         </div>
         <div class="slide-body grid-2">
             <div>
@@ -490,7 +712,7 @@
     <div class="slide" id="s-6">
         <div class="slide-header">
             <span class="badge">Kích Hoạt Tinh Gọn</span>
-            <span class="slide-counter">06 / 10</span>
+            <span class="slide-counter">06 / 12</span>
         </div>
         <div class="slide-body">
             <h2 class="title-sec" style="text-align:center; margin-bottom:12px;">KÍCH HOẠT TUYỂN SINH TẠI SÂN</h2>
@@ -528,7 +750,7 @@
     <div class="slide" id="s-7">
         <div class="slide-header">
             <span class="badge">Cơ Cấu Gói Tài Trợ</span>
-            <span class="slide-counter">07 / 10</span>
+            <span class="slide-counter">07 / 12</span>
         </div>
         <div class="slide-body grid-2">
             <div>
@@ -568,12 +790,219 @@
         </div>
         <div style="font-size: 12px; color:var(--text-sub);">Cam kết bảo mật và bàn giao đầy đủ thông tin học sinh tự nguyện đăng ký tư vấn</div>
     </div>
+    <!-- SLIDE 6: SPONSORSHIP TIERS PART 1 -->
+    <div class="slide" data-tier-slide="1">
+        <div class="slide-header"><div style="display: flex; align-items: center; gap: 12px;"><img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 38px; object-fit: contain; border: 1px solid var(--primary-orange); padding: 0; margin: 0;"><span class="badge">Phân Hạng &amp; Quảng Bá</span></div>
+            <span class="slide-counter">08 / 12</span>
+        </div>
+        <div class="slide-body" style="justify-content: flex-start; padding: 10px 0;">
+            <h2 class="title-section" style="margin-bottom: 6px;">CÁC MỨC PHÂN HẠNG &amp; QUYỀN LỢI TÀI TRỢ (1/2)</h2>
+            <p class="subtitle" style="font-size: 15px; margin-bottom: 12px; max-width: 960px;">
+                4 phân hạng tài trợ chính &amp; gói Bảo trợ – tối ưu quyền lợi rõ ràng từ Danh hiệu đến Truyền thông đa kênh.
+            </p>
+            <div class="tier-summary-strip">
+                <div class="tier-mini-card diamond active-tier" role="button" tabindex="0" data-tier-btn="1" onclick="selectTier(1)">
+                    <div class="tier-mini-name" style="color: var(--primary-orange);">NTT KIM CƯƠNG</div>
+                    <div class="tier-mini-price">15.000.000 VNĐ</div>
+                    <div class="tier-mini-sub">Độc quyền ngành • Logo 100%</div>
+                </div>
+                <div class="tier-mini-card" role="button" tabindex="0" data-tier-btn="2" onclick="selectTier(2)">
+                    <div class="tier-mini-name" style="color: var(--primary);">NTT VÀNG</div>
+                    <div class="tier-mini-price">8.000.000 VNĐ</div>
+                    <div class="tier-mini-sub">Logo 75% • Scoreboard Live</div>
+                </div>
+                <div class="tier-mini-card" role="button" tabindex="0" data-tier-btn="3" onclick="selectTier(3)">
+                    <div class="tier-mini-name" style="color: var(--text-body);">NTT BẠC</div>
+                    <div class="tier-mini-price">5.000.000 VNĐ</div>
+                    <div class="tier-mini-sub">Logo 65% • Clip Highlight</div>
+                </div>
+                <div class="tier-mini-card" role="button" tabindex="0" data-tier-btn="4" onclick="selectTier(4)">
+                    <div class="tier-mini-name" style="color: var(--primary-bright);">NTT ĐỒNG</div>
+                    <div class="tier-mini-price">3.000.000 VNĐ</div>
+                    <div class="tier-mini-sub">Logo 50% • Thẻ VĐV &amp; QR</div>
+                </div>
+                <div class="tier-mini-card sponsor-patron" role="button" tabindex="0" data-tier-btn="5" onclick="selectTier(5)">
+                    <div class="tier-mini-name" style="color: var(--accent-cyan);">BẢO TRỢ / HIỆN VẬT</div>
+                    <div class="tier-mini-price" style="font-size: 14px;">Theo thỏa thuận</div>
+                    <div class="tier-mini-sub">Quy đổi tương ứng giá trị</div>
+                </div>
+            </div>
+            <div class="mobile-scroll-hint">Chạm vào từng gói ở trên để xem chi tiết quyền lợi ↓</div>
+            <div class="card" style="padding: 12px 14px; border-color: var(--primary-orange);">
+                <div class="tier-matrix-wrap">
+                    <table class="tier-matrix" data-tier="1">
+                        <thead>
+                            <tr>
+                                <th>Quyền lợi</th>
+                                <th class="col-diamond"><span style="color: var(--primary-orange); font-weight: 800;">NTT Kim Cương</span><span class="tier-price-tag">15.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--primary); font-weight: 800;">NTT Vàng</span><span class="tier-price-tag">8.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--text-body); font-weight: 800;">NTT Bạc</span><span class="tier-price-tag">5.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--primary-bright); font-weight: 800;">NTT Đồng</span><span class="tier-price-tag">3.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--accent-cyan); font-weight: 800;">Bảo trợ / Hiện vật</span><span class="tier-price-tag" style="color: var(--text-body); font-size: 12px;">Theo thỏa thuận</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="matrix-group"><td colspan="6"><span>1. Quyền lợi danh hiệu</span></td></tr>
+                            <tr>
+                                <td>Giấy chứng nhận Nhà tài trợ / Bảo trợ với danh hiệu tương ứng</td>
+                                <td class="col-diamond">NTT Kim Cương</td>
+                                <td>NTT Vàng</td>
+                                <td>NTT Bạc</td>
+                                <td>NTT Đồng</td>
+                                <td>Bảo trợ / Đồng hành</td>
+                            </tr>
+                            <tr>
+                                <td>Độc quyền ngành hàng (không nhận đối thủ cùng ngành)</td>
+                                <td class="col-diamond"><span class="tier-check">✓</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td>Theo thỏa thuận</td>
+                            </tr>
+
+                            <tr class="matrix-group"><td colspan="6"><span>2. Quyền lợi quảng bá &amp; truyền thông</span></td></tr>
+                            <tr>
+                                <td>Logo trên toàn bộ ấn phẩm truyền thông &amp; Thẻ VĐV</td>
+                                <td class="col-diamond">100% logo BTC</td>
+                                <td>75% logo BTC</td>
+                                <td>65% logo BTC</td>
+                                <td>50% logo BTC</td>
+                                <td>Quy đổi theo giá trị</td>
+                            </tr>
+                            <tr>
+                                <td>Logo hiển thị trên Scoreboard Livestream</td>
+                                <td class="col-diamond"><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td>Theo thỏa thuận</td>
+                            </tr>
+                            <tr>
+                                <td>Bài PR Fanpage &amp; xuất hiện trong clip Highlight</td>
+                                <td class="col-diamond">Bài PR riêng + Clip</td>
+                                <td>Bài PR Fanpage + Clip</td>
+                                <td>Clip Highlight</td>
+                                <td>Bài tổng hợp</td>
+                                <td>Phối hợp đăng bài / Tag</td>
+                            </tr>
+                            <tr>
+                                <td>Tài liệu quảng bá / Voucher / Mã QR sau thẻ VĐV phát tới người tham dự</td>
+                                <td class="col-diamond"><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div style="font-size: 14px; color: var(--text-sub);">Trang 1/2 bảng quyền lợi • Xem tiếp quyền lợi Ngày sự kiện &amp; Sau sự kiện ở trang tiếp theo</div>
+    </div>
+
+    <!-- SLIDE 7: SPONSORSHIP TIERS PART 2 -->
+    <div class="slide" data-tier-slide="2">
+        <div class="slide-header"><div style="display: flex; align-items: center; gap: 12px;"><img data-dtc-logo="1" alt="DTC 5 Logo" style="height: 38px; object-fit: contain; border: 1px solid var(--primary-orange); padding: 0; margin: 0;"><span class="badge">Quyền Lợi Sự Kiện &amp; Bảo Trợ</span></div>
+            <span class="slide-counter">09 / 12</span>
+        </div>
+        <div class="slide-body" style="justify-content: flex-start; padding: 10px 0;">
+            <h2 class="title-section" style="margin-bottom: 6px;">QUYỀN LỢI TẠI SÂN ĐẤU &amp; SAU SỰ KIỆN (2/2)</h2>
+            <div class="tier-picker-bar">
+                <button type="button" class="tier-pill-btn active-tier" data-tier-btn="1" onclick="selectTier(1)">Kim Cương (15tr)</button>
+                <button type="button" class="tier-pill-btn" data-tier-btn="2" onclick="selectTier(2)">Vàng (8tr)</button>
+                <button type="button" class="tier-pill-btn" data-tier-btn="3" onclick="selectTier(3)">Bạc (5tr)</button>
+                <button type="button" class="tier-pill-btn" data-tier-btn="4" onclick="selectTier(4)">Đồng (3tr)</button>
+                <button type="button" class="tier-pill-btn" data-tier-btn="5" onclick="selectTier(5)">Bảo trợ / Hiện vật</button>
+            </div>
+            <div class="mobile-scroll-hint">Chọn gói ở trên để đối chiếu quyền lợi tại sân &amp; sau giải ↓</div>
+            <div class="card" style="padding: 12px 14px; border-color: var(--primary-orange);">
+                <div class="tier-matrix-wrap">
+                    <table class="tier-matrix" data-tier="1">
+                        <thead>
+                            <tr>
+                                <th>Quyền lợi</th>
+                                <th class="col-diamond"><span style="color: var(--primary-orange); font-weight: 800;">NTT Kim Cương</span><span class="tier-price-tag">15.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--primary); font-weight: 800;">NTT Vàng</span><span class="tier-price-tag">8.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--text-body); font-weight: 800;">NTT Bạc</span><span class="tier-price-tag">5.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--primary-bright); font-weight: 800;">NTT Đồng</span><span class="tier-price-tag">3.000.000 VNĐ</span></th>
+                                <th><span style="color: var(--accent-cyan); font-weight: 800;">Bảo trợ / Hiện vật</span><span class="tier-price-tag" style="color: var(--text-body); font-size: 12px;">Theo thỏa thuận</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="matrix-group"><td colspan="6"><span>3. Quyền lợi ngày sự kiện (tại sân đấu)</span></td></tr>
+                            <tr>
+                                <td>Logo xuất hiện trên Backdrop chính thức theo kích thước &amp; vị trí</td>
+                                <td class="col-diamond">100% logo BTC</td>
+                                <td>75% logo BTC</td>
+                                <td>65% logo BTC</td>
+                                <td>50% logo BTC</td>
+                                <td>Quy đổi theo giá trị</td>
+                            </tr>
+                            <tr>
+                                <td>Tên NTT / Đơn vị bảo trợ được MC xướng tên &amp; tri ân</td>
+                                <td class="col-diamond"><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td>Khai mạc &amp; Bế mạc</td>
+                                <td>Khai mạc &amp; Bế mạc</td>
+                            </tr>
+                            <tr>
+                                <td>Hiện diện kích hoạt sân bãi (Zero-Footprint) &amp; Trưng bày sản phẩm</td>
+                                <td class="col-diamond">Toàn sân &amp; Quầy</td>
+                                <td>Khu kỹ thuật &amp; Tiếp nước</td>
+                                <td>Check-in &amp; Truyền thông</td>
+                                <td>Phát tài liệu / mẫu thử</td>
+                                <td>Bàn giao / Tác nghiệp sân</td>
+                            </tr>
+                            <tr>
+                                <td>Trực tiếp trao giải tại Lễ Bế mạc</td>
+                                <td class="col-diamond"><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                            </tr>
+
+                            <tr class="matrix-group"><td colspan="6"><span>4. Quyền lợi sau sự kiện</span></td></tr>
+                            <tr>
+                                <td>Thư cảm ơn, Kỷ niệm chương &amp; Bộ tư liệu ảnh / video giải đấu</td>
+                                <td class="col-diamond">Kỷ niệm chương + Ảnh riêng</td>
+                                <td>Kỷ niệm chương + Ảnh</td>
+                                <td>Giấy CN + Ảnh chung</td>
+                                <td>Thư cảm ơn + Giấy CN</td>
+                                <td>Thư cảm ơn + Giấy CN + Ảnh</td>
+                            </tr>
+                            <tr>
+                                <td>Báo cáo nghiệm thu KPI truyền thông &amp; QR/Voucher sau 7 ngày</td>
+                                <td class="col-diamond"><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-check">✓</span></td>
+                                <td><span class="tier-dash">—</span></td>
+                                <td>Chia sẻ số liệu chéo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 14px; padding: 14px 18px; border-color: rgba(0, 240, 255, 0.35); background: rgba(19, 34, 75, 0.75); gap: 6px;">
+                <div style="font-size: 14px; color: var(--text-body); line-height: 1.55;">
+                    • <strong style="color: var(--accent-cyan);">Bảo trợ Truyền thông &amp; Tài trợ Hiện vật:</strong> Bao gồm bảo trợ truyền thông (bài viết, phóng sự, livestream, kênh cộng đồng) hoặc tài trợ hiện vật thi đấu (bóng, nước uống, đồng phục, quà VĐV) – quy đổi tương ứng quyền lợi các hạng mức trên.
+                </div>
+                <div style="font-size: 14px; color: var(--text-body); line-height: 1.55;">
+                    • <strong style="color: var(--primary-orange);">Tùy chỉnh linh hoạt:</strong> Ngoài bảng quyền lợi trên, Quý Đơn vị có thể đề xuất các quyền lợi riêng phù hợp mục tiêu chiến dịch của đơn vị mình.
+                </div>
+            </div>
+        </div>
+        <div style="font-size: 14px; color: var(--text-sub);">BTC sẵn sàng tùy chỉnh quyền lợi bổ sung theo mục tiêu chiến dịch của Quý Đơn vị</div>
+    </div>
+
 
     <!-- SLIDE 5: DIGITAL REACH WITH BACKDROP -->
     <div class="slide" id="s-8">
         <div class="slide-header">
             <span class="badge">Truyền Thông Lan Tỏa</span>
-            <span class="slide-counter">08 / 10</span>
+            <span class="slide-counter">10 / 12</span>
         </div>
         <div class="slide-body grid-2">
             <div>
@@ -614,7 +1043,7 @@
     <div class="slide" id="s-9">
         <div class="slide-header">
             <span class="badge">Lời Cảm Ơn</span>
-            <span class="slide-counter">09 / 10</span>
+            <span class="slide-counter">11 / 12</span>
         </div>
         <div class="slide-body" style="align-items: center;">
             <div class="card letter-card" style="max-width: 860px; width: 100%; padding: 36px 44px; border-color: var(--primary); gap: 16px; text-align: center; align-items: center;">
@@ -645,7 +1074,7 @@
     <div class="slide" id="s-10">
         <div class="slide-header">
             <span class="badge">Liên Hệ Hợp Tác</span>
-            <span class="slide-counter">10 / 10</span>
+            <span class="slide-counter">12 / 12</span>
         </div>
         <div class="slide-body" style="text-align:center; align-items:center;">
             <h2 class="title-huge" style="margin-bottom:12px;">KẾT NỐI VÌ THẾ HỆ TRẺ</h2>
@@ -679,7 +1108,7 @@
 
 <script>
     let cur = 1;
-    const total = 10;
+    const total = 12;
     const track = document.getElementById('slideTrack');
     function show(idx) {
         if(idx < 1 || idx > total) return;
@@ -701,12 +1130,14 @@
     };
 
     // Touch swipe support (ignore vertical scroll)
-    let touchStartX = 0, touchStartY = 0;
+    let touchStartX = 0, touchStartY = 0, touchInNav = false;
     document.addEventListener('touchstart', e => {
         touchStartX = e.changedTouches[0].screenX;
         touchStartY = e.changedTouches[0].screenY;
+        touchInNav = !!e.target.closest('.tier-matrix-wrap');
     }, { passive: true });
     document.addEventListener('touchend', e => {
+        if (touchInNav) return;
         const dx = e.changedTouches[0].screenX - touchStartX;
         const dy = e.changedTouches[0].screenY - touchStartY;
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -714,6 +1145,23 @@
             else if (dx > 0 && cur > 1) show(cur - 1);
         }
     }, { passive: true });
+
+    function selectTier(tier) {
+        const t = String(tier);
+        document.querySelectorAll('.tier-matrix').forEach(tbl => tbl.setAttribute('data-tier', t));
+        document.querySelectorAll('[data-tier-btn]').forEach(btn => {
+            btn.classList.toggle('active-tier', btn.getAttribute('data-tier-btn') === t);
+        });
+    }
+    document.querySelectorAll('.tier-mini-card[data-tier-btn]').forEach(card => {
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                selectTier(card.getAttribute('data-tier-btn'));
+            }
+        });
+    });
+
     show(1);
 
     const _dtcLogo = 'data:image/webp;base64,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';
